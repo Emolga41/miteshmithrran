@@ -775,3 +775,73 @@ dialog[open] { animation: pop 0.45s var(--ease); }
 }
 .panel.active .panel-bg { filter: saturate(0.7) brightness(0.24) blur(2px); }
 .panel.active::after { background: linear-gradient(180deg, rgba(6, 9, 18, 0.55), rgba(6, 9, 18, 0.72) 40%, rgba(6, 9, 18, 0.96)); }
+
+/* =========================================================
+   Mobile & touch pass (round 8). Kept last so it wins over
+   the wider breakpoints declared earlier in the file.
+   ========================================================= */
+html { -webkit-text-size-adjust: 100%; }
+a, button, .proj, .panel, .tab, .chip, .gallery figure, .d-photos figure, .ach {
+  -webkit-tap-highlight-color: transparent; touch-action: manipulation;
+}
+dialog { overscroll-behavior: contain; }
+
+@media (max-width: 960px) {
+  .proj {
+    grid-template-columns: 32px minmax(0, 1fr) 76px;
+    grid-template-areas: "i t th" "i d th" "i g th";
+    gap: 6px 14px; padding: 20px 0; align-items: start;
+  }
+  .proj .i { grid-area: i; padding-top: 6px; }
+  .proj .p-title { grid-area: t; font-size: clamp(22px, 6vw, 28px); line-height: 1.15; }
+  .proj .p-desc { grid-area: d; font-size: 14.5px; line-height: 1.5; }
+  .proj .p-tags { grid-area: g; display: block; font-size: 12.5px; }
+  .proj .p-year, .proj .go { display: none; }
+  .proj .p-thumb { display: block; grid-area: th; width: 76px; height: 76px; object-fit: cover; border-radius: 12px; align-self: center; }
+}
+
+/* Touch screens: no sticky hover states, quick press feedback instead */
+@media (hover: none) {
+  .projects:hover .proj, .projects:hover .proj .p-title { color: inherit; }
+  .projects .proj:hover { background: none; }
+  .projects .proj:hover .p-title { transform: none; color: var(--text); }
+  .projects .proj:hover .p-desc { color: var(--muted); }
+  .proj, .ach, .panel, .btn, .tab, .gallery figure, .d-photos figure { transition: transform 0.15s ease, background 0.2s, border-color 0.2s; }
+  .proj:active { background: rgba(95, 180, 255, 0.08); }
+  .ach:active, .gallery figure:active, .d-photos figure:active { transform: scale(0.98); }
+  .btn:active, .tab:active { transform: scale(0.97); }
+  .panel:not(.active):active { border-color: var(--accent); }
+  .ach:hover .ach-img img, .gallery figure:hover img { transform: none; }
+  .ach { transform: none !important; }
+}
+
+@media (max-width: 760px) {
+  /* detail pages open as a full-height sheet */
+  dialog:not(.lightbox) { width: 100%; max-width: 100%; max-height: 100dvh; height: 100dvh; margin: 0; border-radius: 0; }
+  dialog:not(.lightbox)[open] { animation: sheetUp 0.4s var(--ease); }
+  .d-close { position: fixed; top: 12px; right: 12px; margin: 0; float: none; z-index: 10; }
+  .d-body { padding: 22px 18px 40px; }
+  .d-body h2 { font-size: clamp(26px, 7.5vw, 34px); }
+  .d-meta { gap: 6px; }
+  .d-photos { grid-template-columns: 1fr 1fr; gap: 8px; }
+  .d-photos figcaption { font-size: 12px; }
+  .d-photos.wide { grid-template-columns: 1fr; }
+  .d-actions .btn { width: 100%; justify-content: space-between; }
+  /* bigger tap targets */
+  .tab { min-height: 40px; }
+  .nav-links a { padding: 10px 0; }
+  /* highlights and gallery */
+  .featured { gap: 14px; }
+  .ach-body { padding: 18px; }
+  .gallery figcaption { font-size: 12px; }
+  /* balance panels */
+  .panel { height: 96px; }
+  .panel.active { height: auto; }
+  .panel-head h3 { font-size: 24px; }
+  .panel.active .panel-body { padding: 104px 18px 20px; }
+  .panel-head { left: 18px; right: 18px; top: 18px; }
+  .panel-body li { font-size: 14px; }
+  .panel-body li { flex-wrap: wrap; gap: 2px 12px; }
+  .panel-body li span:last-child { max-width: none; margin-left: auto; }
+}
+@keyframes sheetUp { from { opacity: 0; } }

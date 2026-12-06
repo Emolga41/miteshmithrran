@@ -265,7 +265,17 @@ function setupAccordion() {
     x.setAttribute("aria-expanded", x === p);
   });
   panels.forEach((p) => {
-    p.addEventListener("click", () => open(p));
+    p.addEventListener("click", () => {
+      const wasOpen = p.classList.contains("active");
+      open(p);
+      // stacked layout (phones/tablets): keep the card just opened in view once the others collapse
+      if (!wasOpen && matchMedia("(max-width: 960px)").matches) {
+        setTimeout(() => {
+          const top = p.getBoundingClientRect().top;
+          if (top < 70 || top > innerHeight * 0.5) scrollTo({ top: scrollY + top - 80, behavior: reduceMotion ? "auto" : "smooth" });
+        }, 320);
+      }
+    });
     p.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(p); } });
     if (finePointer) p.addEventListener("pointerenter", () => open(p));
   });
