@@ -765,3 +765,13 @@ dialog[open] { animation: pop 0.45s var(--ease); }
   .hero .hero-actions .btn-primary { flex: 1 1 100%; }
   .hero .hero-actions .btn-light { flex: 1 1 40%; width: auto; justify-content: center; gap: 10px; }
 }
+
+/* ---------- balance panels: stack heading and body so they can never overlap ---------- */
+@media (min-width: 961px) {
+  .acc { height: auto; min-height: clamp(460px, 62vh, 600px); }
+  .panel.active { display: flex; flex-direction: column; justify-content: space-between; gap: 28px; padding: 24px 26px; }
+  .panel.active .panel-head { position: relative; left: auto; right: auto; top: auto; }
+  .panel.active .panel-body { position: relative; left: auto; right: auto; bottom: auto; }
+}
+.panel.active .panel-bg { filter: saturate(0.7) brightness(0.24) blur(2px); }
+.panel.active::after { background: linear-gradient(180deg, rgba(6, 9, 18, 0.55), rgba(6, 9, 18, 0.72) 40%, rgba(6, 9, 18, 0.96)); }
