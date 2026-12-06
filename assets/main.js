@@ -356,10 +356,27 @@ function setupNav() {
   const setOpen = (open) => {
     nav.classList.toggle("open", open);
     toggle.setAttribute("aria-expanded", open);
+    toggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
     document.body.style.overflow = open ? "hidden" : "";
   };
   toggle.addEventListener("click", () => setOpen(!nav.classList.contains("open")));
-  nav.querySelectorAll(".nav-links a").forEach((a) => a.addEventListener("click", () => setOpen(false)));
+  nav.querySelectorAll(".nav-links a").forEach((a) =>
+    a.addEventListener("click", (e) => {
+      if (!nav.classList.contains("open")) return;
+      const target = document.querySelector(a.getAttribute("href"));
+      setOpen(false);
+      if (!target) return;
+      e.preventDefault();
+      requestAnimationFrame(() => {
+        const dist = target.getBoundingClientRect().top - 90;
+        if (Math.abs(dist) > innerHeight * 1.5) scrollTo({ top: scrollY + dist - Math.sign(dist) * innerHeight * 0.6, behavior: "instant" });
+        target.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth" });
+        history.replaceState(null, "", a.getAttribute("href"));
+      });
+    })
+  );
+  addEventListener("keydown", (e) => { if (e.key === "Escape" && nav.classList.contains("open")) setOpen(false); });
+  matchMedia("(min-width: 761px)").addEventListener("change", (m) => { if (m.matches) setOpen(false); });
 
   const links = [...nav.querySelectorAll('.nav-links a[href^="#"]:not(.btn)')];
   const spy = new IntersectionObserver(

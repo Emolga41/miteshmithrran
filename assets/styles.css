@@ -845,3 +845,36 @@ dialog { overscroll-behavior: contain; }
   .panel-body li span:last-child { max-width: none; margin-left: auto; }
 }
 @keyframes sheetUp { from { opacity: 0; } }
+
+/* ---------- round 9: mobile menu ---------- */
+@media (max-width: 760px) {
+  .nav .logo { position: relative; z-index: 2; }
+  .nav-links {
+    background: var(--bg); justify-content: flex-start; align-items: stretch; gap: 0;
+    padding: 96px 24px calc(28px + env(safe-area-inset-bottom)); overflow-y: auto;
+    font-size: 28px; font-weight: 600; letter-spacing: -0.02em;
+    transition: opacity 0.25s, visibility 0s 0.25s; visibility: hidden;
+  }
+  .nav.open .nav-links { visibility: visible; transition: opacity 0.25s; }
+  .nav-links a:not(.btn) {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 18px 0; border-bottom: 1px solid var(--line); color: var(--text);
+    transform: translateY(8px); opacity: 0; transition: transform 0.35s var(--ease), opacity 0.35s;
+  }
+  .nav-links a:not(.btn)::after { content: "\2192"; font-size: 20px; color: var(--muted); }
+  .nav-links a.active { color: var(--accent); }
+  .nav.open .nav-links a:not(.btn) { transform: none; opacity: 1; }
+  .nav.open .nav-links a:nth-child(2) { transition-delay: 0.04s; }
+  .nav.open .nav-links a:nth-child(3) { transition-delay: 0.08s; }
+  .nav.open .nav-links a:nth-child(4) { transition-delay: 0.12s; }
+  .nav-links .btn {
+    margin-top: auto; width: 100%; height: 56px; padding: 0 10px 0 22px;
+    justify-content: space-between; font-size: 17px; transform: none !important;
+  }
+  .nav-links .btn:active { filter: brightness(0.92); }
+}
+@media (max-width: 760px) and (max-height: 560px) {
+  .nav-links { font-size: 20px; padding-top: 76px; }
+  .nav-links a:not(.btn) { padding: 10px 0; }
+  .nav-links .btn { margin-top: 20px; }
+}
